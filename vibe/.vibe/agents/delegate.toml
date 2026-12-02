@@ -1,0 +1,4 @@
+# Self-contained side task that would otherwise pollute the parent's context.
+agent_type = "subagent"
+active_model = "ds-flash-high"
+description = "Delegation subagent for a self-contained side task; returns the result without filling the caller's context."

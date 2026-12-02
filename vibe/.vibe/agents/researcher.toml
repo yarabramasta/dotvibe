@@ -1,0 +1,7 @@
+# Web research; instructions live in ~/.vibe/prompts/researcher.md.
+agent_type = "subagent"
+safety = "safe"
+active_model = "ds-flash-high"
+system_prompt_id = "researcher"
+description = "Autonomous web researcher. Searches, evaluates sources, and returns a sourced brief."
+disabled_tools = ["edit", "write_file"]

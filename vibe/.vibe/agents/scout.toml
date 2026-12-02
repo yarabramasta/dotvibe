@@ -1,0 +1,6 @@
+# Cheap, fast, read-only exploration. Use when you only need the conclusion.
+agent_type = "subagent"
+safety = "safe"
+active_model = "glm-flash-low"
+description = "Fast read-only codebase scout. Finds where things live and reports back; never edits."
+disabled_tools = ["edit", "write_file"]

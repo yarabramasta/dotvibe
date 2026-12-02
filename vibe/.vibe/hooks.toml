@@ -1,0 +1,31 @@
+# Global hooks only. Project-specific hooks (lint/format) belong in the
+# project's own ./.vibe/hooks.toml so they do not fire everywhere.
+#
+# Every hook is strict = false: a missing binary on a fresh machine degrades to
+# a warning instead of denying tool calls or ending turns.
+
+[[hooks]]
+name = "rtk-rewrite"
+type = "pre_tool"
+match = "bash"
+command = "python3 ~/.vibe/hooks/rtk-rewrite.py"
+timeout = 10
+strict = false
+description = "Rewrite verbose shell commands into rtk equivalents."
+
+[[hooks]]
+name = "cymbal-remind"
+type = "session_start"
+command = "python3 ~/.vibe/hooks/cymbal-remind.py"
+timeout = 15
+strict = false
+description = "Inject cymbal navigation reminders at session start."
+
+[[hooks]]
+name = "cymbal-nudge"
+type = "pre_tool"
+match = "re:bash|process_start|read_file"
+command = "python3 ~/.vibe/hooks/cymbal-nudge.py"
+timeout = 10
+strict = false
+description = "Suggest the cymbal equivalent when the agent reaches for grep/find."

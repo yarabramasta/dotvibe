@@ -1,0 +1,14 @@
+# User-facing plan mode: read, think, propose — never write.
+# Launch with `vibe --agent plan` and the ask approval policy.
+#
+# No `safety` key: an `agent_type = "agent"` profile may not set it (only the
+# approval policy decides what runs unprompted), so Vibe would report it
+# ignored. Same for `permission = "always"`, which only narrows to ask/never.
+agent_type = "agent"
+active_model = "ds-flash-high"
+description = "Read-only planning mode: explore, then propose a plan before any change."
+disabled_tools = ["edit", "write_file"]
+
+[tools.bash]
+permission = "ask"
+

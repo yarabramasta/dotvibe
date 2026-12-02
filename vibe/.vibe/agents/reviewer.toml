@@ -1,0 +1,7 @@
+# Independent adversarial read of a change. Read-only: a reviewer that can edit
+# will quietly fix what it should be reporting.
+agent_type = "subagent"
+safety = "safe"
+active_model = "large4-high"
+description = "Read-only reviewer. Finds correctness, security, and design problems in a diff; never edits."
+disabled_tools = ["edit", "write_file"]

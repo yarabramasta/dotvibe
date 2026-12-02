@@ -1,0 +1,8 @@
+[[hooks]]
+name = "project-lint"
+type = "post_tool"
+match = "re:edit|write_file"
+command = "python3 ./.vibe/hooks/post-edit-lint.py"
+timeout = 30
+strict = false
+description = "Format-check and lint the single file just edited. Never blocks the edit."
