@@ -1,16 +1,10 @@
-# Managed by dotvibe — edit here, not in ~/.vibe/config.toml (a symlink).
-# Top-level keys must stay ABOVE the first [[...]] table.
-
-active_model = "ds-flash-high"
+active_model = "deepseek-v4-1-flash-1017"
 default_agent = "accept-edits"
 max_concurrent_subagents = 4
 max_subagents = 12
-
-# Carried over from the previous hand-written ~/.vibe/config.toml.
 theme = "gruvbox"
+include_commit_signature = false
 
-# Compaction and cheap secondary completions run on the fastest tier.
-# ModelConfig requires name+provider+alias; a bare `model = "..."` is dropped.
 [compaction_model]
 name = "zai-glm-5-3-flash"
 provider = "mistral"
@@ -20,13 +14,6 @@ thinking = "low"
 [utility_models]
 smart_approve = "glm-flash-low"
 
-# Sustain tier: two flash tiers, one frontier, one max-effort reasoner.
-# alias is explicit because Vibe keys the internal map by alias, falling back
-# to name — without it two entries on the same name would collide.
-# auto_compact_threshold is set on every entry to override the catalog's 400000.
-#
-# deepseek-v4-1-flash-1017 accepts only off/low/high/max; `medium` is rejected
-# by the endpoint (HTTP 400), so the middle tier is `low`.
 [[models]]
 alias = "glm-flash-low"
 name = "zai-glm-5-3-flash"
@@ -62,10 +49,12 @@ provider = "mistral"
 thinking = "max"
 auto_compact_threshold = 120000
 
-# pi-web-access reuses ~/.pi/agent/web-search.json (its default path).
 [[mcp_servers]]
 name = "pi-web-access"
 transport = "stdio"
 command = "npx"
-args = ["-y", "pi-web-access"]
+args = [
+    "-y",
+    "pi-web-access",
+]
 startup_timeout_sec = 30
