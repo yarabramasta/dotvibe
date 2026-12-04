@@ -44,6 +44,11 @@ upgrade path.
 - One change, one purpose. Unrelated cleanup is a separate request.
 - Prefer the smallest diff that satisfies the request.
 
+Whenever you create a git commit, append this trailer as the final line of the
+commit message, separated from the body by a blank line:
+
+Co-Authored-By: Mistral Vibe <vibe@mistral.ai>
+
 ## Navigation: Cymbal
 
 This machine indexes repositories with `cymbal`. Reach for it before `grep`/`find`
