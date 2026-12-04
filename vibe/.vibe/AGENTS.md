@@ -43,11 +43,10 @@ upgrade path.
   not run it, say exactly that instead of claiming success.
 - One change, one purpose. Unrelated cleanup is a separate request.
 - Prefer the smallest diff that satisfies the request.
-
-Whenever you create a git commit, append this trailer as the final line of the
-commit message, separated from the body by a blank line:
-
-Co-Authored-By: Mistral Vibe <vibe@mistral.ai>
+- Never attribute a commit to Mistral Vibe. Do not use `Mistral Vibe <vibe@mistral.ai>`
+  (or an equivalent form) as an author, co-author, or contributor signature anywhere
+  in the commit message, regardless of trailer name or placement, or as the Git author
+  or committer identity.
 
 ## Navigation: Cymbal
 
