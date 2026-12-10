@@ -10,6 +10,8 @@ are a bug report waiting to happen.
 | `grilling` | https://github.com/mattpocock/skills (`skills/productivity/grilling/`) | re-copy from upstream |
 | `perfect-docs` | https://github.com/mattpocock/skills (`skills/in-progress/perfect-docs/`) | re-copy from upstream |
 | `karpathy-guidelines` | https://github.com/multica-ai/andrej-karpathy-skills (`skills/karpathy-guidelines/`), MIT | re-copy from upstream |
+| `function-rhythm` | `pesonamalang.id` `.agents/skills/function-rhythm/` — **locally generalized** from TypeScript-only to any language | re-copy from upstream and re-apply the generalization |
+| `flatten-fake-layers` | `pesonamalang.id` `.agents/skills/flatten-fake-layers/` (Alex Nahas), MIT | re-copy from upstream |
 
 These skills ship inside the `dotvibe` plugin, so Vibe exposes them prefixed:
 `/dotvibe:caveman`, `/dotvibe:ponytail`. Skills installed with `npx skills add`

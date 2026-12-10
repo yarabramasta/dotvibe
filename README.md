@@ -11,7 +11,7 @@ work, frontier models only where judgement is needed.
 
 | Component | What you get |
 | --- | --- |
-| Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first), `/dotvibe:grilling` (stress-test a plan), `/dotvibe:perfect-docs` (docs-site quality bar), `/dotvibe:karpathy-guidelines` (LLM coding pitfalls) |
+| Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first), `/dotvibe:grilling` (stress-test a plan), `/dotvibe:perfect-docs` (docs-site quality bar), `/dotvibe:karpathy-guidelines` (LLM coding pitfalls), `/dotvibe:function-rhythm` (four-beat function bodies, any language), `/dotvibe:flatten-fake-layers` (find and inline fake indirection) |
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
 | MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) — optional, see [Web search](#web-search-pi-web-access) |
