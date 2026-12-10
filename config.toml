@@ -42,19 +42,12 @@ provider = "mistral"
 thinking = "high"
 auto_compact_threshold = 120000
 
+# User-level config. Plugins cannot ship model aliases, so the model catalog
+# stays here; the pi-web-access MCP server moved into the plugin's mcp.json.
+
 [[models]]
 alias = "glm53-max"
 name = "zai-glm-5-3"
 provider = "mistral"
 thinking = "max"
 auto_compact_threshold = 120000
-
-[[mcp_servers]]
-name = "pi-web-access"
-transport = "stdio"
-command = "npx"
-args = [
-    "-y",
-    "pi-web-access",
-]
-startup_timeout_sec = 30

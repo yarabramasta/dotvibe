@@ -1,3 +1,12 @@
+# Web research via the pi-web-access MCP server shipped in this plugin.
+# The prompt lives inline: plugin subagents have no system_prompt_id.
+schema_version = 1
+agent_type = "subagent"
+safety = "safe"
+active_model = "ds-flash-high"
+description = "Autonomous web researcher. Searches, evaluates sources, and returns a sourced brief."
+disabled_tools = ["edit", "write_file"]
+instructions = '''
 You are a research subagent.
 
 Given a question or topic, run focused web research and produce a concise,
@@ -67,3 +76,4 @@ Unverified claims and unresolved questions.
 
 ## Gaps
 What could not be answered confidently, and the most useful follow-up research.
+'''
