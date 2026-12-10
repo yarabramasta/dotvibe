@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dotvibe",
+  "version": "1.0.0",
+  "description": "Personal Vibe Code setup: caveman/ponytail skills, rtk/cymbal hooks, six subagents, and the pi-web-access MCP server, bundled as one plugin.",
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "displayName": "dotvibe"
+    }
+  }
+}

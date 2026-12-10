@@ -8,6 +8,6 @@ are a bug report waiting to happen.
 | `ponytail` | `pi-ponytail` npm package (`skills/ponytail/SKILL.md`) | re-copy from `~/.pi/agent/npm/node_modules/pi-ponytail/` |
 | `caveman` | https://github.com/JuliusBrussee/caveman (`skills/caveman/`), Apache-2.0 | `npx skills add JuliusBrussee/caveman -a vibe` or re-copy from upstream |
 
-`~/.agents/skills/` is linked per-skill, one symlink per skill directory — never
-the parent directory. `npx skills add` owns that directory too, and a parent
-symlink would hide every skill npx installs after setup.
+These skills ship inside the `dotvibe` plugin, so Vibe exposes them prefixed:
+`/dotvibe:caveman`, `/dotvibe:ponytail`. Skills installed with `npx skills add`
+into `~/.agents/skills/` are unaffected and stay unprefixed.

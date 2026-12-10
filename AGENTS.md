@@ -70,16 +70,18 @@ returns text only and cannot ask the user anything.
 
 Spawn a subagent when:
 
-- The search is broad and you only need the conclusion — **scout** (cheap,
-  fast, read-only exploration).
-- The answer requires external sources — **researcher** (web search and fetch,
-  produces a sourced brief with kept and dropped sources).
-- The task is mechanical and fully specified — **worker** (well-scoped edits).
+- The search is broad and you only need the conclusion — **dotvibe:scout**
+  (cheap, fast, read-only exploration).
+- The answer requires external sources — **dotvibe:researcher** (web search
+  and fetch, produces a sourced brief with kept and dropped sources).
+- The task is mechanical and fully specified — **dotvibe:worker** (well-scoped
+  edits).
 - The work is a self-contained side task that would otherwise pollute your
-  context — **delegate**.
-- A change needs an independent adversarial read — **reviewer** (read-only).
-- The problem is ambiguous, architectural, or high-stakes — **oracle** (deep
-  reasoning, no edits).
+  context — **dotvibe:delegate**.
+- A change needs an independent adversarial read — **dotvibe:reviewer**
+  (read-only).
+- The problem is ambiguous, architectural, or high-stakes — **dotvibe:oracle**
+  (deep reasoning, no edits).
 
 Do not delegate:
 

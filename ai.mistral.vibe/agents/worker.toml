@@ -1,4 +1,5 @@
 # Mechanical, fully-specified edits. Give it the exact goal and the files.
+schema_version = 1
 agent_type = "subagent"
 active_model = "ds-flash-low"
 description = "Implementation subagent for mechanical, well-scoped edits. Needs an exact spec."

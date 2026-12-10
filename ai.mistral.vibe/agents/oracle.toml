@@ -1,4 +1,5 @@
 # Ambiguous, architectural, or high-stakes reasoning. No edits.
+schema_version = 1
 agent_type = "subagent"
 safety = "safe"
 active_model = "glm53-max"

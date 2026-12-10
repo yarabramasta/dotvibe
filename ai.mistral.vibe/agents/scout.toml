@@ -1,4 +1,5 @@
 # Cheap, fast, read-only exploration. Use when you only need the conclusion.
+schema_version = 1
 agent_type = "subagent"
 safety = "safe"
 active_model = "glm-flash-low"
