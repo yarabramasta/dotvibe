@@ -1,0 +1,7 @@
+#!/bin/sh
+# Co-located memory: a repo opts in with a gitignored .memory/ dir; the cwd
+# basename pins BASIC_MEMORY_MCP_PROJECT so bm_* calls stay repo-scoped.
+if [ -d "$PWD/.memory" ]; then
+  export BASIC_MEMORY_MCP_PROJECT="$(basename "$PWD")"
+fi
+exec uvx basic-memory mcp "$@"

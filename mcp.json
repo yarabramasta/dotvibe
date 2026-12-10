@@ -8,8 +8,8 @@
     },
     "basic-memory": {
       "type": "stdio",
-      "command": "uvx",
-      "args": ["basic-memory", "mcp"]
+      "command": "sh",
+      "args": ["-c", "exec \"$HOME/.vibe/plugins/dotvibe/bin/bm-mcp\""]
     }
   }
 }

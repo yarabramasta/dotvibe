@@ -93,13 +93,19 @@ same name also disables the plugin's server — keep the name unique.
 ## Local memory (basic-memory)
 
 Ships [`basic-memory`](https://github.com/basicmachines-co/basic-memory) as a
-stdio MCP server (`uvx basic-memory mcp`): plain Markdown notes plus a single
-SQLite index (~200 MB RAM with local embeddings, safe on an 8 GB Mac), exposed
-to Vibe and any other MCP client (e.g. `pi`) as the `bm_*` tools. Notes live in
-`~/basic-memory` by default; add per-project stores with
-`uvx basic-memory project add <name> <path>` and pass `project="<name>"` on
-every call. Point Obsidian at any of those folders to edit the same notes by
-hand.
+stdio MCP server: plain Markdown notes plus a single SQLite index (~200 MB RAM
+with local embeddings, safe on an 8 GB Mac), exposed to Vibe and any other MCP
+client (e.g. `pi`) as the `bm_*` tools.
+
+Memory is **co-located per repo**: a repo opts in with a `.memory/` folder
+(gitignore it), registered once with
+`uvx basic-memory project add "$(basename "$PWD")" ./.memory`. The shipped
+`bin/bm-mcp` wrapper detects `$PWD/.memory` and pins
+`BASIC_MEMORY_MCP_PROJECT` to the repo basename, so every `bm_*` call is
+server-side scoped to that repo — no cross-project leakage, and agents don't
+need to pass `project=` by hand. Sessions outside any `.memory/` repo fall
+back to the default `main` store (`~/basic-memory`). Point Obsidian at a
+repo's `.memory/` folder to edit its notes by hand.
 
 **Turning it off:** disable its tools in `~/.vibe/config.toml`:
 
@@ -126,6 +132,7 @@ All optional — each missing binary just disables the feature that needs it:
 ```text
 plugin.json                 plugin manifest (ai.mistral.vibe extension)
 mcp.json                    pi-web-access + basic-memory MCP servers
+bin/bm-mcp                  basic-memory launcher (pins project from cwd)
 install.sh                  installer
 config.toml                 user-level model config        ->  ~/.vibe/config.toml
 AGENTS.md                   operating instructions          ->  ~/.vibe/AGENTS.md
