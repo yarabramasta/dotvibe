@@ -1,6 +1,6 @@
 ---
 name: karpathy-guidelines
-description: Behavioral guidelines to reduce common LLM coding mistakes. Relevant when writing, reviewing, or refactoring code: avoid overcomplication, make surgical changes, surface assumptions, define verifiable success criteria.
+description: "Behavioral guidelines to reduce common LLM coding mistakes. Relevant when writing, reviewing, or refactoring code: avoid overcomplication, make surgical changes, surface assumptions, define verifiable success criteria."
 display_name: Karpathy guidelines
 ---
 
