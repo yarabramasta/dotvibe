@@ -15,7 +15,7 @@ work, frontier models only where judgement is needed.
 | Knowledge | `dotvibe:karpathy-guidelines`, `dotvibe:perfect-docs`, `dotvibe:function-rhythm` — standing guidelines the agent reads on demand, no slash command needed |
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
-| MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) — optional, see [Web search](#web-search-pi-web-access) |
+| MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) and `basic-memory` local memory server — both optional, see [Web search](#web-search-pi-web-access) and [Local memory](#local-memory-basic-memory) |
 | User config | `config.toml` with a five-alias model catalog, linked to `~/.vibe/config.toml`; also enables the built-in `herdr` plugin (see [herdr pane](#herdr-pane)) |
 | Instructions | `AGENTS.md` with voice, scope, and delegation rules, linked to `~/.vibe/AGENTS.md` |
 
@@ -90,6 +90,23 @@ disabled_tools = ["pi-web-access_*"]
 `/reload-plugins`. Note: a `[[mcp_servers]]` entry in your `config.toml` with the
 same name also disables the plugin's server — keep the name unique.
 
+## Local memory (basic-memory)
+
+Ships [`basic-memory`](https://github.com/basicmachines-co/basic-memory) as a
+stdio MCP server (`uvx basic-memory mcp`): plain Markdown notes plus a single
+SQLite index (~200 MB RAM with local embeddings, safe on an 8 GB Mac), exposed
+to Vibe and any other MCP client (e.g. `pi`) as the `bm_*` tools. Notes live in
+`~/basic-memory` by default; add per-project stores with
+`uvx basic-memory project add <name> <path>` and pass `project="<name>"` on
+every call. Point Obsidian at any of those folders to edit the same notes by
+hand.
+
+**Turning it off:** disable its tools in `~/.vibe/config.toml`:
+
+```toml
+disabled_tools = ["bm_*"]
+```
+
 ## Prerequisites
 
 All optional — each missing binary just disables the feature that needs it:
@@ -99,6 +116,7 @@ All optional — each missing binary just disables the feature that needs it:
 | `vibe` | the CLI itself |
 | `python3` | hook scripts |
 | `npx` | `pi-web-access` MCP server (web search only; optional) |
+| `uvx` | `basic-memory` MCP server (local memory only; optional) |
 | `rtk` | command rewriting (`dotvibe:rtk-rewrite`) |
 | `cymbal` | repo indexing and navigation nudges |
 | `ruff` | the repo's own post-edit lint hook |
@@ -107,7 +125,7 @@ All optional — each missing binary just disables the feature that needs it:
 
 ```text
 plugin.json                 plugin manifest (ai.mistral.vibe extension)
-mcp.json                    pi-web-access MCP server
+mcp.json                    pi-web-access + basic-memory MCP servers
 install.sh                  installer
 config.toml                 user-level model config        ->  ~/.vibe/config.toml
 AGENTS.md                   operating instructions          ->  ~/.vibe/AGENTS.md

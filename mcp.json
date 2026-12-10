@@ -5,6 +5,11 @@
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "pi-web-access"]
+    },
+    "basic-memory": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["basic-memory", "mcp"]
     }
   }
 }
