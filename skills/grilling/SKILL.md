@@ -5,14 +5,16 @@ description: Grill the user relentlessly about a plan, decision, or idea. Use wh
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. For any choices, append the exact label ` (Recommended)` to the recommended choice itself, and make that choice the default when the interface supports defaults. Do not rely only on a separate recommendation sentence, arrow, or implied default. Then wait for the user's answers before the next round.
 
 Format a round like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs>
 
-➡️ <your recommended answer>
+Choices:
+- <recommended choice> (Recommended)
+- <other choice>
 
 ---
 
@@ -23,7 +25,7 @@ Format a round like so:
 
 Word each question so "yes" accepts your recommended answer.
 
-Ask through the harness when it can. If this session offers an interactive ask-user mechanism — pi's ask, OpenCode, Claude Code, Mistral Vibe CLI/desktop/web/VS Code, or any equivalent — pose each frontier question through it (one question per prompt, your recommended answer as the default option) instead of printing it as text. No such mechanism: print the round as text above and wait.
+Ask through the harness when it can. If this session offers an interactive ask-user mechanism — pi's ask, OpenCode, Claude Code, Mistral Vibe CLI/desktop/web/VS Code, or any equivalent — pose each frontier question through it (one question per prompt), include ` (Recommended)` in the recommended option's displayed label, and set that option as the default. If the interface cannot mark a default or display that label, make the recommendation explicit in the prompt and choices. Do not silently omit the label. No interactive mechanism: print the round as text above and wait.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
