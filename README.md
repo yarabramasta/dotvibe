@@ -15,7 +15,7 @@ work, frontier models only where judgement is needed.
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
 | MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) — optional, see [Web search](#web-search-pi-web-access) |
-| User config | `config.toml` with a five-alias model catalog, linked to `~/.vibe/config.toml` |
+| User config | `config.toml` with a five-alias model catalog, linked to `~/.vibe/config.toml`; also enables the built-in `herdr` plugin (see [herdr pane](#herdr-pane)) |
 | Instructions | `AGENTS.md` with voice, scope, and delegation rules, linked to `~/.vibe/AGENTS.md` |
 
 ## Install
@@ -116,6 +116,15 @@ ai.mistral.vibe/
   agents/                   subagents (dotvibe:-prefixed)
 .vibe/                      project-local config for this repo only
 ```
+
+## herdr pane
+
+The shipped `config.toml` sets `enabled_plugins = ["herdr"]`, turning on Vibe's
+built-in [herdr](https://docs.mistral.ai/vibe/code/cli/plugins) plugin. Inside a
+herdr pane it shows whether Vibe is working, waiting, or idle, and resumes the
+session after a herdr restart. Outside herdr it does nothing. **On/off:** remove
+the `enabled_plugins` line from `~/.vibe/config.toml` (or set
+`disabled_plugins = ["herdr"]`) to turn it off.
 
 ## Notes
 
