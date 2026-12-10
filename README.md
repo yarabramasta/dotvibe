@@ -11,8 +11,8 @@ work, frontier models only where judgement is needed.
 
 | Component | What you get |
 | --- | --- |
-| Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first), `/dotvibe:grilling` (stress-test a plan), `/dotvibe:perfect-docs` (docs-site quality bar), `/dotvibe:function-rhythm` (four-beat function bodies, any language) — all generic on purpose; project- or language-specific skills belong in each project's own `.vibe/` |
-| Knowledge | `dotvibe:karpathy-guidelines` — standing LLM-coding guidelines, read on demand (not a slash command) |
+| Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first), `/dotvibe:grilling` (stress-test a plan) — generic on purpose; project- or language-specific things belong in each project's own `.vibe/` |
+| Knowledge | `dotvibe:karpathy-guidelines`, `dotvibe:perfect-docs`, `dotvibe:function-rhythm` — standing guidelines the agent reads on demand, no slash command needed |
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
 | MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) — optional, see [Web search](#web-search-pi-web-access) |

@@ -1,6 +1,7 @@
 ---
 name: function-rhythm
-description: Write and refactor function bodies in the four-beat paragraph rhythm — fail-fast guard block on top, grouped logic paragraphs mid-body, one blank line before the single final return, single-expression helpers at the module bottom. Applies to any programming language. Use when writing or reworking hand-written function bodies.
+description: "Four-beat function-body rhythm for any language: fail-fast guards on top, grouped logic paragraphs, one blank line before the final return, single-expression helpers at the bottom. Read when writing or refactoring function bodies."
+display_name: Function rhythm
 ---
 
 # Function Rhythm
