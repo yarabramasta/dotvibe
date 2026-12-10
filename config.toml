@@ -5,6 +5,12 @@ max_subagents = 12
 theme = "gruvbox"
 include_commit_signature = false
 
+# Built-in herdr plugin: shows whether Vibe is working/waiting/idle in a herdr
+# pane and resumes the session after a herdr restart. Off by default and inert
+# outside herdr. To turn it off, remove this line or set
+# disabled_plugins = ["herdr"].
+enabled_plugins = ["herdr"]
+
 [compaction_model]
 name = "zai-glm-5-3-flash"
 provider = "mistral"
