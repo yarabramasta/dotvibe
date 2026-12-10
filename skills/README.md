@@ -8,6 +8,7 @@ are a bug report waiting to happen.
 | `ponytail` | `pi-ponytail` npm package (`skills/ponytail/SKILL.md`) | re-copy from `~/.pi/agent/npm/node_modules/pi-ponytail/` |
 | `caveman` | https://github.com/JuliusBrussee/caveman (`skills/caveman/`), Apache-2.0 | `npx skills add JuliusBrussee/caveman -a vibe` or re-copy from upstream |
 | `grilling` | https://github.com/mattpocock/skills (`skills/productivity/grilling/`) | re-copy from upstream |
+| `handoff` | https://github.com/mattpocock/skills (`skills/productivity/handoff/`) | re-copy from upstream |
 
 These skills ship inside the `dotvibe` plugin, so Vibe exposes them prefixed:
 `/dotvibe:caveman`, `/dotvibe:ponytail`, etc. Skills installed with
