@@ -9,7 +9,7 @@
 name = "rtk-rewrite"
 type = "pre_tool"
 match = "bash"
-command = "python3 \"$PLUGIN_ROOT/hooks/rtk-rewrite.py\""
+command = "python3 \"$PLUGIN_ROOT/ai.mistral.vibe/hooks/rtk-rewrite.py\""
 timeout = 10
 strict = false
 description = "Rewrite verbose shell commands into rtk equivalents."
@@ -17,7 +17,7 @@ description = "Rewrite verbose shell commands into rtk equivalents."
 [[hooks]]
 name = "cymbal-remind"
 type = "session_start"
-command = "python3 \"$PLUGIN_ROOT/hooks/cymbal-remind.py\""
+command = "python3 \"$PLUGIN_ROOT/ai.mistral.vibe/hooks/cymbal-remind.py\""
 timeout = 15
 strict = false
 description = "Inject cymbal navigation reminders at session start."
@@ -26,7 +26,7 @@ description = "Inject cymbal navigation reminders at session start."
 name = "cymbal-nudge"
 type = "pre_tool"
 match = "re:bash|process_start|read_file"
-command = "python3 \"$PLUGIN_ROOT/hooks/cymbal-nudge.py\""
+command = "python3 \"$PLUGIN_ROOT/ai.mistral.vibe/hooks/cymbal-nudge.py\""
 timeout = 10
 strict = false
 description = "Suggest the cymbal equivalent when the agent reaches for grep/find."
