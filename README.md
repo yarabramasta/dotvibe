@@ -11,7 +11,7 @@ work, frontier models only where judgement is needed.
 
 | Component | What you get |
 | --- | --- |
-| Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first), `/dotvibe:grilling` (stress-test a plan) — generic on purpose; project- or language-specific things belong in each project's own `.vibe/` |
+| Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first), `/dotvibe:grilling` (stress-test a plan), `/dotvibe:handoff` (compact a session into a handoff doc) — generic on purpose; project- or language-specific things belong in each project's own `.vibe/` |
 | Knowledge | `dotvibe:karpathy-guidelines`, `dotvibe:perfect-docs`, `dotvibe:function-rhythm` — standing guidelines the agent reads on demand, no slash command needed |
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
