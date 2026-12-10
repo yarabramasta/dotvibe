@@ -14,7 +14,7 @@ work, frontier models only where judgement is needed.
 | Skills | `/dotvibe:caveman` (terse answers), `/dotvibe:ponytail` (minimal, YAGNI-first solutions) |
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
-| MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) |
+| MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) — optional, see [Web search](#web-search-pi-web-access) |
 | User config | `config.toml` with a five-alias model catalog, linked to `~/.vibe/config.toml` |
 | Instructions | `AGENTS.md` with voice, scope, and delegation rules, linked to `~/.vibe/AGENTS.md` |
 
@@ -68,6 +68,27 @@ user-level `config.toml`:
 | `large4-high` | `mistral-large-4-0` | high |
 | `glm53-max` | `zai-glm-5-3` | max |
 
+## Web search (pi-web-access)
+
+Mistral's built-in web search connector is paid and metered, so this plugin does
+not rely on it. Instead it ships [`pi-web-access`](https://www.npmjs.com/package/pi-web-access)
+— the web-search extension from Pi coding agent — as a stdio MCP server
+(`npx -y pi-web-access`), reusing `~/.pi/agent/web-search.json` at its default
+path. It provides `web_search`, `fetch_content`, `get_search_content` and
+`source_check`, which is what `dotvibe:researcher` is built around.
+
+**Turning it off:** if you don't want it (or don't have Pi's config), disable its
+tools in `~/.vibe/config.toml`:
+
+```toml
+disabled_tools = ["pi-web-access_*"]
+```
+
+`dotvibe:researcher` then runs without web tools. Alternatively, delete
+`mcp.json` from the installed plugin at `~/.vibe/plugins/dotvibe/` and run
+`/reload-plugins`. Note: a `[[mcp_servers]]` entry in your `config.toml` with the
+same name also disables the plugin's server — keep the name unique.
+
 ## Prerequisites
 
 All optional — each missing binary just disables the feature that needs it:
@@ -76,7 +97,7 @@ All optional — each missing binary just disables the feature that needs it:
 | --- | --- |
 | `vibe` | the CLI itself |
 | `python3` | hook scripts |
-| `npx` | `pi-web-access` MCP server |
+| `npx` | `pi-web-access` MCP server (web search only; optional) |
 | `rtk` | command rewriting (`dotvibe:rtk-rewrite`) |
 | `cymbal` | repo indexing and navigation nudges |
 | `ruff` | the repo's own post-edit lint hook |
@@ -101,5 +122,4 @@ ai.mistral.vibe/
 - Skills and subagents are plugin-prefixed (`/dotvibe:caveman`, `dotvibe:scout`).
 - A running session pins plugin content; `/reload-plugins` or a new session picks up changes.
 - The plugin format is experimental — a Vibe update can break it.
-- If a `[[mcp_servers]]` entry in your `config.toml` uses the name `pi-web-access`, Vibe disables the plugin's server — keep the name unique.
 - Skills in `skills/` are vendored from upstream; see `skills/README.md` for sources.
