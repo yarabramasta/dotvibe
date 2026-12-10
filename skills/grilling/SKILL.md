@@ -25,7 +25,7 @@ Choices:
 
 Word each question so "yes" accepts your recommended answer.
 
-Ask through the harness when it can. If this session offers an interactive ask-user mechanism — pi's ask, OpenCode, Claude Code, Mistral Vibe CLI/desktop/web/VS Code, or any equivalent — pose each frontier question through it (one question per prompt), include ` (Recommended)` in the recommended option's displayed label, and set that option as the default. If the interface cannot mark a default or display that label, make the recommendation explicit in the prompt and choices. Do not silently omit the label. No interactive mechanism: print the round as text above and wait.
+Ask through the harness when it can. If this session offers an interactive ask-user mechanism (prompt/dialog), pose each frontier question through it (one question per prompt), include ` (Recommended)` in the recommended option's displayed label, and set that option as the default. If the interface cannot mark a default or display that label, make the recommendation explicit in the prompt and choices. Do not silently omit the label. No interactive mechanism: print the round as text above and wait.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
