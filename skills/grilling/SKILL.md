@@ -23,6 +23,8 @@ Format a round like so:
 
 Word each question so "yes" accepts your recommended answer.
 
+Ask through the harness when it can. If this session offers an interactive ask-user mechanism — pi's ask, OpenCode, Claude Code, Mistral Vibe CLI/desktop/web/VS Code, or any equivalent — pose each frontier question through it (one question per prompt, your recommended answer as the default option) instead of printing it as text. No such mechanism: print the round as text above and wait.
+
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
