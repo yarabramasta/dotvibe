@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,7 @@ sys.path.insert(
 import dv_memory
 
 HOOKS = Path(__file__).resolve().parent.parent / "ai.mistral.vibe" / "hooks"
+MEMORY_DIR = HOOKS.parent / "memory"
 
 
 def make_repo(root: Path, remote: str) -> Path:
@@ -267,6 +269,33 @@ class RecallTests(StoreCase):
 
         self.assertNotIn("review", {hit.note.scope for hit in found.hits})
 
+    def test_a_capture_invalidates_the_recall_cache(self) -> None:
+        dv_memory.capture("Deploys run through fly.io on tag push.", cwd=self.repo_a)
+        first = dv_memory.recall("deploys fly.io tag push", cwd=self.repo_a)
+
+        dv_memory.capture(
+            "Tagging a release triggers the deploy pipeline.", cwd=self.repo_a
+        )
+        after = dv_memory.recall("deploys fly.io tag push", cwd=self.repo_a)
+
+        self.assertFalse(first.cached)
+        self.assertFalse(
+            after.cached, "a new note must not be invisible behind the cache"
+        )
+
+    def test_an_empty_answer_is_never_cached(self) -> None:
+        self.assertTrue(
+            dv_memory.recall("regression aaa trigger", cwd=self.repo_a).empty
+        )
+
+        dv_memory.capture(
+            "Regression aaa trigger fires on the nightly build.", cwd=self.repo_a
+        )
+
+        self.assertFalse(
+            dv_memory.recall("regression aaa trigger", cwd=self.repo_a).empty
+        )
+
     def test_empty_query_returns_nothing(self) -> None:
         dv_memory.capture("Anything.", cwd=self.repo_a)
 
@@ -416,6 +445,25 @@ class HookTests(StoreCase):
 
         self.assertIn("additional_context", first.get("hook_specific_output", {}))
         self.assertEqual(second, {})
+
+    def test_hooks_leave_no_bytecode_in_the_plugin(self) -> None:
+        cache = MEMORY_DIR / "__pycache__"
+        shutil.rmtree(cache, ignore_errors=True)
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"}
+        for hook in ("memory-guard.py", "memory-recall.py"):
+            subprocess.run(
+                [sys.executable, str(HOOKS / hook)],
+                input="{}",
+                capture_output=True,
+                env=env,
+                text=True,
+                timeout=60,
+                check=False,
+            )
+
+        self.assertFalse(
+            cache.exists(), "hooks must not write bytecode into the plugin"
+        )
 
     def test_recall_hook_ignores_short_prompts(self) -> None:
         dv_memory.capture("Recall injects compact context.", cwd=self.repo_a)
