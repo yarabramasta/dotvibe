@@ -312,6 +312,23 @@ class Recall:
         return not self.hits
 
 
+def _generation(home: Path | None = None) -> str:
+    """Store revision: bumped by every write, read on every recall."""
+    try:
+        marker = ensure_store(home) / "cache" / "generation"
+        return marker.read_text(encoding="utf-8").strip() or "0"
+    except OSError:
+        return "0"
+
+
+def _bump_generation(home: Path | None = None) -> None:
+    marker = ensure_store(home) / "cache" / "generation"
+    try:
+        marker.write_text(f"{time.time()}\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
 def _now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
@@ -515,6 +532,7 @@ def capture(
     repo_scope, root = repo_identity(cwd)
     if scope == repo_scope and root:
         remember_repo(scope, root, home)
+    _bump_generation(home)
 
     return Capture(scope=scope, path=path, reason=reason, quarantined=scope == "review")
 
@@ -589,7 +607,7 @@ def recall(
     if repo_scope:
         scopes.append(repo_scope)
 
-    key = f"{repo_scope}|{budget}|{limit}|{' '.join(sorted(terms))}"
+    key = f"{repo_scope}|{_generation(home)}|{budget}|{limit}|{' '.join(sorted(terms))}"
     cached = _read_cache(key, home) if use_cache else None
     if cached is not None:
         return Recall(
@@ -615,7 +633,7 @@ def recall(
         )
 
     kept = _fit_budget(kept, budget)
-    if use_cache:
+    if use_cache and kept:
         _write_cache(key, kept, home)
 
     return Recall(scopes=scopes, hits=kept, text=_render_hits(kept))
@@ -724,6 +742,7 @@ def promote(title_or_slug: str, scope: str, home: Path | None = None) -> Path:
 
     note = parse_note(source, "review")
     target_dir = scope_dir(canonical, home)
+    _bump_generation(home)
     target_dir.mkdir(parents=True, exist_ok=True)
     target = target_dir / source.name
     shutil.move(str(source), str(target))
@@ -749,6 +768,7 @@ def discard(title_or_slug: str, home: Path | None = None) -> bool:
     if source is None:
         return False
     source.unlink()
+    _bump_generation(home)
 
     return True
 
@@ -826,6 +846,7 @@ def cleanup(
         )
         if apply:
             shutil.rmtree(directory, ignore_errors=True)
+            _bump_generation(home)
 
     return findings
 

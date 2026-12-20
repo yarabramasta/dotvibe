@@ -102,6 +102,7 @@ explicit `dv-memory approve`. Full design, CLI reference and limits:
 [docs/memory.md](docs/memory.md).
 
 ```sh
+export PATH="$HOME/.vibe/plugins/dotvibe/bin:$PATH"   # or call bin/dv-memory
 dv-memory capture --text "Deploys go through fly.io; the release job runs on tag push."
 dv-memory recall "how do deploys work"
 dv-memory review                 # quarantined captures awaiting a decision

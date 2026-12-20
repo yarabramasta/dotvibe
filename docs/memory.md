@@ -9,9 +9,13 @@ Recall runs automatically before substantive turns. Capture is opt-in — the
 agent or the user asks for it — and never writes across a scope on its own.
 
 ```sh
+export PATH="$HOME/.vibe/plugins/dotvibe/bin:$PATH"   # once, in your shell profile
 dv-memory capture --text "Deploys go through fly.io; the release job runs on tag push."
 dv-memory recall "how do deploys work"
 ```
+
+The same binary is `<plugin>/bin/dv-memory` in a clone, if you would rather not
+touch `PATH`.
 
 ## Store
 
@@ -64,8 +68,10 @@ The router is deliberately conservative:
 — never `review`. It merges candidates, drops duplicates by content
 fingerprint, ranks by query-term coverage with a small title bonus, trims each
 excerpt to the densest window, and stops at an approximate token budget
-(4 characters ≈ 1 token, `--budget`, default 800). Results are cached per
-repository and query for 10 minutes; `--no-cache` skips it.
+(4 characters ≈ 1 token, `--budget`, default 800). Results are cached per repository,
+query and store revision for 10 minutes — every capture, promote, discard or
+applied cleanup bumps that revision, so new notes are never hidden behind a
+stale answer — and empty answers are never cached. `--no-cache` skips it.
 
 The `memory-recall` hook calls this before a turn that is both substantive (at
 least six content words, not a slash command) and a topic shift (less than a
