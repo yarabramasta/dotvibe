@@ -1,0 +1,5 @@
+#!/bin/sh
+# dotvibe scoped memory CLI. Lives here so `dv-memory` works without a Python
+# package install; the real code is the stdlib-only module beside the hooks.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec python3 "$here/../ai.mistral.vibe/memory/dv_memory.py" "$@"
