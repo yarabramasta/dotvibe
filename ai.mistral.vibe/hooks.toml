@@ -30,3 +30,20 @@ command = "python3 \"$PLUGIN_ROOT/ai.mistral.vibe/hooks/cymbal-nudge.py\""
 timeout = 10
 strict = false
 description = "Suggest the cymbal equivalent when the agent reaches for grep/find."
+
+[[hooks]]
+name = "memory-recall"
+type = "pre_agent"
+command = "python3 \"$PLUGIN_ROOT/ai.mistral.vibe/hooks/memory-recall.py\""
+timeout = 15
+strict = false
+description = "Inject compact scoped memory before a substantive turn on a new topic."
+
+[[hooks]]
+name = "memory-guard"
+type = "pre_tool"
+match = "re:bash|basic.memory|bm_|dv.memory|search_notes|read_note|write_note|build_context|recent_activity"
+command = "python3 \"$PLUGIN_ROOT/ai.mistral.vibe/hooks/memory-guard.py\""
+timeout = 10
+strict = false
+description = "Deny memory calls that cross a scope boundary or manage projects."

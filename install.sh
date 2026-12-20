@@ -75,7 +75,10 @@ else
     mkdir -p "$VIBE_DIR/plugins"
     tmp="$PLUGIN_DIR.tmp.$$"
     cp -R "$REPO" "$tmp"
-    rm -rf "$tmp/.git"
+    # Install source, not scratch state: no git metadata, no caches, no bytecode.
+    rm -rf "$tmp/.git" "$tmp/.ruff_cache"
+    find "$tmp" -name '__pycache__' -type d -prune -exec rm -rf {} +
+    find "$tmp" \( -name '*.pyc' -o -name '.DS_Store' \) -delete
     rm -rf "$PLUGIN_DIR"
     mv "$tmp" "$PLUGIN_DIR"
     log "ok    $PLUGIN_DIR"

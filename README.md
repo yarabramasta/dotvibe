@@ -15,7 +15,8 @@ work, frontier models only where judgement is needed.
 | Knowledge | `dotvibe:karpathy-guidelines`, `dotvibe:perfect-docs`, `dotvibe:function-rhythm` — standing guidelines the agent reads on demand, no slash command needed |
 | Subagents | `dotvibe:scout`, `dotvibe:worker`, `dotvibe:researcher`, `dotvibe:delegate`, `dotvibe:reviewer`, `dotvibe:oracle` |
 | Hooks | `dotvibe:rtk-rewrite`, `dotvibe:cymbal-remind`, `dotvibe:cymbal-nudge` (all `strict = false`, degrade silently) |
-| MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) and `basic-memory` local memory server — both optional, see [Web search](#web-search-pi-web-access) and [Local memory](#local-memory-basic-memory) |
+| MCP | `pi-web-access` web search/fetch server (powers `dotvibe:researcher`) and the optional, legacy `basic-memory` server — see [Web search](#web-search-pi-web-access) and [Memory](#memory) |
+| Memory | `bin/dv-memory`: one Markdown store split into global, per-repository, approved-shared and quarantine scopes, with automatic recall, guarded sharing and cleanup — see [Memory](#memory) |
 | User config | `config.toml` with a five-alias model catalog, linked to `~/.vibe/config.toml`; also enables the built-in `herdr` plugin (see [herdr pane](#herdr-pane)) |
 | Instructions | `AGENTS.md` with voice, scope, and delegation rules, linked to `~/.vibe/AGENTS.md` |
 
@@ -90,28 +91,26 @@ disabled_tools = ["pi-web-access_*"]
 `/reload-plugins`. Note: a `[[mcp_servers]]` entry in your `config.toml` with the
 same name also disables the plugin's server — keep the name unique.
 
-## Local memory (basic-memory)
+## Memory
 
-Ships [`basic-memory`](https://github.com/basicmachines-co/basic-memory) as a
-stdio MCP server: plain Markdown notes plus a single SQLite index (~200 MB RAM
-with local embeddings, safe on an 8 GB Mac), exposed to Vibe and any other MCP
-client (e.g. `pi`) as the `bm_*` tools.
+`bin/dv-memory` is the plugin's memory layer: one Markdown store under
+`~/.vibe/plugin-data/dotvibe/memory`, automatically scoped to the checkout you
+are in, with a private review inbox for anything it cannot place. Recall runs on
+substantive turns through the `dotvibe:memory-recall` hook, bounded by a token
+budget; capture is opt-in (`dv-memory capture`), and shared scopes need an
+explicit `dv-memory approve`. Full design, CLI reference and limits:
+[docs/memory.md](docs/memory.md).
 
-Memory is **co-located per repo**: a repo opts in with a `.memory/` folder
-(gitignore it), registered once with
-`uvx basic-memory project add "$(basename "$PWD")" ./.memory`. The shipped
-`bin/bm-mcp` wrapper detects `$PWD/.memory` and pins
-`BASIC_MEMORY_MCP_PROJECT` to the repo basename, so every `bm_*` call is
-server-side scoped to that repo — no cross-project leakage, and agents don't
-need to pass `project=` by hand. Sessions outside any `.memory/` repo fall
-back to the default `main` store (`~/basic-memory`). Point Obsidian at a
-repo's `.memory/` folder to edit its notes by hand.
-
-**Turning it off:** disable its tools in `~/.vibe/config.toml`:
-
-```toml
-disabled_tools = ["bm_*"]
+```sh
+dv-memory capture --text "Deploys go through fly.io; the release job runs on tag push."
+dv-memory recall "how do deploys work"
+dv-memory review                 # quarantined captures awaiting a decision
+dv-memory cleanup --days 90      # stale repo knowledge, dry run
 ```
+
+The older `basic-memory` MCP server still ships in `mcp.json` as an optional,
+separate tool with its own store; its `.memory/` per-repo convention is legacy
+and not part of `dv-memory`.
 
 ## Prerequisites
 
@@ -120,9 +119,9 @@ All optional — each missing binary just disables the feature that needs it:
 | Binary | Purpose |
 | --- | --- |
 | `vibe` | the CLI itself |
-| `python3` | hook scripts |
+| `python3` | hook scripts and `dv-memory` (stdlib only, no packages) |
 | `npx` | `pi-web-access` MCP server (web search only; optional) |
-| `uvx` | `basic-memory` MCP server (local memory only; optional) |
+| `uvx` | `basic-memory` MCP server (optional, legacy; not used by `dv-memory`) |
 | `rtk` | command rewriting (`dotvibe:rtk-rewrite`) |
 | `cymbal` | repo indexing and navigation nudges |
 | `ruff` | the repo's own post-edit lint hook |
@@ -132,13 +131,17 @@ All optional — each missing binary just disables the feature that needs it:
 ```text
 plugin.json                 plugin manifest (ai.mistral.vibe extension)
 mcp.json                    pi-web-access + basic-memory MCP servers
-bin/bm-mcp                  basic-memory launcher (pins project from cwd)
+bin/dv-memory               scoped memory CLI
+bin/bm-mcp                  legacy basic-memory launcher
+docs/memory.md              memory design, CLI reference, limits
+tests/                      memory tests (python3 -m unittest discover -s tests)
 install.sh                  installer
 config.toml                 user-level model config        ->  ~/.vibe/config.toml
 AGENTS.md                   operating instructions          ->  ~/.vibe/AGENTS.md
 skills/                     plugin skills
 ai.mistral.vibe/
   hooks.toml + hooks/       plugin hooks (dotvibe:-prefixed)
+  memory/dv_memory.py       scoped memory core (stdlib only)
   agents/                   subagents (dotvibe:-prefixed)
 .vibe/                      project-local config for this repo only
 ```
