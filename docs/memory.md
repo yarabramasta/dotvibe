@@ -34,8 +34,8 @@ from a repository.
 ```
 
 Notes are plain Markdown with a small frontmatter block (`title`, `scope`,
-`created`, `source`, `tags`), so you can read, grep and edit them by hand, and
-`basic-memory` can index the same tree if you want embeddings later.
+`created`, `source`, `tags`), so you can read, grep and edit them by hand.
+Nothing is written inside the checkout.
 
 `<repo-id>` is the first 12 hex characters of a SHA-256 over the normalised
 `origin` URL, so `git@github.com:you/repo.git` and
@@ -150,11 +150,7 @@ opt-in, so nothing is written unless someone asks.
 
 - Recall is lexical (content-word overlap plus a title bonus), not embedding
   based. It is fast, local and dependency-free; it will miss paraphrases that a
-  semantic index would catch. Pointing `basic-memory` at the same tree is the
-  upgrade path.
+  semantic index would catch.
 - The tests cover orchestration: isolation, approvals, quarantine, routing,
   budget, dedupe, cleanup. They do not measure real-world recall quality, and no
   reliability percentage is claimed.
-- `basic-memory` remains available as a separate MCP server (`bm_*` tools) with
-  its own store. That server predates this layer and the two are not
-  synchronised; `.memory/` repositories are legacy, not part of `dv-memory`.

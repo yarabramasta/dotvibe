@@ -48,6 +48,26 @@ upgrade path.
   in the commit message, regardless of trailer name or placement, or as the Git author
   or committer identity.
 
+## Memory
+
+- Use `dv-memory` only; its store belongs in `~/.vibe/plugin-data/dotvibe/memory`
+  (or an explicit `DOTVIBE_MEMORY_HOME`), never in a checkout.
+- Do not create `.memory/` directories or invoke Basic Memory (`basic-memory`,
+  `bm-mcp`, `bm_*` tools).
+- Do not delete or migrate existing memory stores without an explicit request.
+
+## Knowledge
+
+Vibe injects knowledge-folder descriptions, not their contents. Read the listed
+`KNOWLEDGE.md` before acting on a matching task:
+
+- Writing or refactoring function bodies: `dotvibe:function-rhythm`.
+- Writing, reviewing, or refactoring code: `dotvibe:karpathy-guidelines`.
+- Writing, restructuring, or auditing documentation: `dotvibe:perfect-docs`;
+  also read its topic file for the area touched.
+
+Load only relevant entries.
+
 ## Navigation: Cymbal
 
 This machine indexes repositories with `cymbal`. Reach for it before `grep`/`find`
