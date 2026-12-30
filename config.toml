@@ -1,4 +1,4 @@
-active_model = "deepseek-v4-1-flash-1017"
+active_model = "mistral-5-0-flash"
 default_agent = "accept-edits"
 max_concurrent_subagents = 4
 max_subagents = 12
@@ -10,50 +10,47 @@ include_commit_signature = false
 # outside herdr. To turn it off, remove this line or set
 # disabled_plugins = ["herdr"].
 enabled_plugins = ["herdr"]
+default_approval_policy = "auto-approve"
 
 [compaction_model]
-name = "zai-glm-5-3-flash"
+name = "mistral-5-0-nano"
 provider = "mistral"
-alias = "glm-flash-low"
 thinking = "low"
 
 [utility_models]
-smart_approve = "glm-flash-low"
+smart_approve = "mistral-5-0-nano"
 
 [[models]]
-alias = "glm-flash-low"
-name = "zai-glm-5-3-flash"
+name = "mistral-5-0-nano"
 provider = "mistral"
+alias = "mistral-5-0-nano"
 thinking = "low"
 auto_compact_threshold = 120000
 
 [[models]]
-alias = "ds-flash-low"
-name = "deepseek-v4-1-flash-1017"
+name = "mistral-5-0-flash"
 provider = "mistral"
-thinking = "low"
-auto_compact_threshold = 120000
-
-[[models]]
-alias = "ds-flash-high"
-name = "deepseek-v4-1-flash-1017"
-provider = "mistral"
+alias = "mistral-5-0-flash"
 thinking = "high"
 auto_compact_threshold = 120000
 
 [[models]]
-alias = "large4-high"
 name = "mistral-large-4-0"
 provider = "mistral"
+alias = "mistral-large-4-0"
 thinking = "high"
 auto_compact_threshold = 120000
 
-# User-level config. Plugins cannot ship model aliases, so the model catalog
-# stays here; the pi-web-access MCP server moved into the plugin's mcp.json.
+[[models]]
+name = "deepseek-v4-1-flash-1017"
+provider = "mistral"
+alias = "deepseek-v4-1-flash-1017"
+thinking = "high"
+auto_compact_threshold = 120000
 
 [[models]]
-alias = "glm53-max"
 name = "zai-glm-5-3"
 provider = "mistral"
+alias = "zai-glm-5-3"
 thinking = "max"
 auto_compact_threshold = 120000

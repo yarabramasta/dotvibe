@@ -3,6 +3,6 @@
 schema_version = 1
 agent_type = "subagent"
 safety = "safe"
-active_model = "large4-high"
+active_model = "mistral-large-4-0"
 description = "Read-only reviewer. Finds correctness, security, and design problems in a diff; never edits."
 disabled_tools = ["edit", "write_file"]

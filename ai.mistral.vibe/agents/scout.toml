@@ -2,6 +2,6 @@
 schema_version = 1
 agent_type = "subagent"
 safety = "safe"
-active_model = "glm-flash-low"
+active_model = "mistral-5-0-nano"
 description = "Fast read-only codebase scout. Finds where things live and reports back; never edits."
 disabled_tools = ["edit", "write_file"]

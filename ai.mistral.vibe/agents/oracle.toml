@@ -2,6 +2,6 @@
 schema_version = 1
 agent_type = "subagent"
 safety = "safe"
-active_model = "glm53-max"
+active_model = "zai-glm-5-3"
 description = "Deep-reasoning oracle for ambiguous, architectural, or high-stakes questions. Analyzes and recommends; never edits."
 disabled_tools = ["edit", "write_file"]
