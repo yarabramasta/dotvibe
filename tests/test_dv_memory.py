@@ -22,7 +22,8 @@ sys.path.insert(
 
 import dv_memory
 
-HOOKS = Path(__file__).resolve().parent.parent / "ai.mistral.vibe" / "hooks"
+ROOT = Path(__file__).resolve().parent.parent
+HOOKS = ROOT / "ai.mistral.vibe" / "hooks"
 MEMORY_DIR = HOOKS.parent / "memory"
 
 
@@ -479,6 +480,14 @@ class HookTests(StoreCase):
         )
 
         self.assertEqual(response, {})
+
+
+class PluginConfigTests(unittest.TestCase):
+    def test_basic_memory_mcp_is_not_shipped(self) -> None:
+        config = json.loads((ROOT / "mcp.json").read_text(encoding="utf-8"))
+
+        self.assertNotIn("basic-memory", config["mcpServers"])
+        self.assertFalse((ROOT / "bin" / "bm-mcp").exists())
 
 
 if __name__ == "__main__":

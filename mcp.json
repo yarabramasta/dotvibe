@@ -5,11 +5,6 @@
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "pi-web-access"]
-    },
-    "basic-memory": {
-      "type": "stdio",
-      "command": "sh",
-      "args": ["-c", "exec \"$HOME/.vibe/plugins/dotvibe/bin/bm-mcp\""]
     }
   }
 }
